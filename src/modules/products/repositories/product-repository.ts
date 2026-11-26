@@ -121,7 +121,7 @@ export class ProductRepository implements IProductRepository{
                         
                 FROM  ${this.databasePublico}.cad_prod P
                  LEFT JOIN ${this.databasePublico}.cad_pgru pg on pg.CODIGO = p.GRUPO
-                 LEFT JOIN ${this.databasePublico}.subgrupos sg on sg.CODIGO = p.SUBGRUPO
+                 LEFT JOIN ${this.databasePublico}.subgrupos sg on ( sg.CODIGO = p.SUBGRUPO  AND p.GRUPO = sg.COD_GRUPO)
                  LEFT JOIN ${this.databasePublico}.cad_pmar ma on ma.CODIGO = p.MARCA
                  LEFT JOIN delari_publico.prod_tabprecos pp on pp.produto = p.CODIGO and pp.tabela = '${codPricesTable}'
                   LEFT JOIN ${this.databaseIntegration}.timestamps it on it.id = 1
@@ -214,7 +214,8 @@ async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduc
                     WHERE CO.SITUACAO IN ('AI','AP','FP') 
                     GROUP BY PO.PRODUTO
                 ) RES ON RES.PRODUTO = P.CODIGO
-                WHERE P.ATIVO = 'S' AND
+                WHERE P.ATIVO = 'S' AND p.NO_SITE= 'S' AND
+                    p.MARCA  = 1 AND
                      p.CODIGO = ? 
                   
                 group by p.CODIGO` 
