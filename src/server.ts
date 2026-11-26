@@ -6,10 +6,11 @@ import "express-async-errors";
 import path from 'path';
 
 import cookieParser from 'cookie-parser';
-import { database_api } from './database/database-connection.ts';
+import { conn2, database_api, db_estoque, db_publico, db_vendas } from './database/database-connection.ts';
 import { seed } from './database/seed.ts';
 import { ProductJob } from './modules/products/sync-product-job.ts';
 import { router } from './web/routes.ts';
+import { ProductRepository } from './modules/products/repositories/product-repository.ts';
 
 const app = express();
 
@@ -42,11 +43,11 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 
 const PORT_API = Number(process.env.PORT_API ?? 8000);
 
-    const job= new ProductJob()
+    const job= new ProductJob( new ProductRepository(conn2, db_publico,database_api,db_vendas,db_estoque))
 
     const expressao = process.env.ENVIO_PRODUTOS;
     if(expressao){
-        job.job(expressao)
+        job.jobBatchProducts(expressao)
     }
  
 app.listen(PORT_API, () => {

@@ -1,11 +1,21 @@
 import cron from 'node-cron';
 import { SyncProductService } from './sync-product-service.ts';
 import { SyncProductFactory } from './sync-product-factory.ts';
+import { IProductRepository } from './repositories/IProduct-repository.ts';
+import { DateService } from '../../shared/utils/date-service.ts';
 
 export class ProductJob {
 
-    
-    async job(configCron: string) {
+        private productRepository:IProductRepository;
+
+        constructor(productRepository:IProductRepository){
+            this.productRepository= productRepository;
+        }
+
+    async jobBatchProducts(configCron: string) {
+                const dateService = new DateService();
+        
+        const dataSync = dateService.obterDataHoraAtual(); 
 
         let inExec = false
         console.log('[V] Tarefa de envio de Produtos agendada com sucesso.')
@@ -23,13 +33,15 @@ export class ProductJob {
                 inExec = true
                 console.log('[V] Executando tarefa de envio de Produtos...')
 
-                await service.syncProductByCode();
+                await service.syncBatchProduct();
 
             } catch (e) {
                 console.error('Erro no Job de Produtos:', e)
             } finally {
                 inExec = false
                 console.log('[V] Fim da tarefa de envio de Produtos.')
+                await this.productRepository.updateTimestamps(dataSync)
+
             }
         })
 

@@ -8,6 +8,8 @@ type responseAcessToken = {
     expires_in:number
 }
 
+const TOKEN_EXPIRY_BUFFER_MS = 5 * 60 * 1000;
+
 export class GetAcessToken{
     private authUrl:string
     private authRepository: IAuthRepository
@@ -26,9 +28,14 @@ export class GetAcessToken{
             // 3 - se nao existir, obter um token novo
 
            const dataAcessToken = await this.authRepository.getAcessTokenById(1);
+           const tokenSaved = dataAcessToken[0];
 
-           if(new Date(dataAcessToken[0].expires_at) > new Date(Date.now())){
-                return dataAcessToken[0].token;
+           if(tokenSaved){
+                const expiresAt = new Date(tokenSaved.expires_at).getTime();
+
+                if(!Number.isNaN(expiresAt) && expiresAt - TOKEN_EXPIRY_BUFFER_MS > Date.now()){
+                     return tokenSaved.token;
+                }
            }
              
               // token nao registrado, obtendo novo token...

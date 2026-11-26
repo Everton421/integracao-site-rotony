@@ -224,3 +224,5 @@ async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduc
  }
 
 }
+
+ 

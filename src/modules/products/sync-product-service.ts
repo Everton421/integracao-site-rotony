@@ -34,7 +34,22 @@ export interface IProductApi{
             inStock: boolean,
             images: string[],
 }
-
+/**Na documentação diz que a mesma resposta para o endpoint PUT e POST */
+export interface IReponseCreatedProduct {
+ externalId: string,
+ sku: string,
+ name: string,
+ description: string,
+ category: string[],
+ brand: number,
+ price: number,
+ inStock: boolean,
+ active: boolean,
+ images: string[],
+ url: string,
+ createdAt: string,
+ updatedAt: string
+}
    
     export interface IReponseBatchProduct {
       summary: { created: number, updated: number, failed: number },
@@ -68,6 +83,36 @@ export interface IProductApi{
                     throw error;
             }
     }
+
+    private async postProduct(product:IProductApi ){
+       try {   
+                    const response = await this.api.api.post<IReponseCreatedProduct>(`/api/v1/products/`,   product );
+                   return  response.data
+            } catch (error) {
+                    if(isAxiosError(error)){
+                       console.log(JSON.stringify(error.response?.data))
+                    }else {
+                       console.log(JSON.stringify(error))
+                    }
+                    throw error;
+            }
+    }
+
+
+    private async putProduct(product:IProductApi, externalId:string ){
+          try {   
+                        const response = await this.api.api.put<IReponseCreatedProduct>(`/api/v1/products/${externalId}`,   product );
+                    return  response.data
+                } catch (error) {
+                        if(isAxiosError(error)){
+                        console.log(JSON.stringify(error.response?.data))
+                        }else {
+                        console.log(JSON.stringify(error))
+                        }
+                        throw error;
+                }
+    }
+
     private productDTO(product: resultQueryProduct, categories: string[], imagesToSend: string[]):IProductApi {
                 let payload:IProductApi = {
                               category:  categories,
@@ -133,13 +178,10 @@ export interface IProductApi{
     }
 
     
-    async syncProductByCode(codigo?:number){
-        const dateService = new DateService();
-        const dataSync = dateService.obterDataHoraAtual(); 
-
+    async syncBatchProduct(codigo?:number){
         const dataToSend = await this.configurePayload(codigo);
         let CHUNK_SIZE = 100;
-            if(dataToSend){
+         if(dataToSend){
 
             for( let i=0; i < dataToSend.length; i +=CHUNK_SIZE){
                 const chunk = dataToSend.slice(i, i + CHUNK_SIZE);
@@ -163,10 +205,11 @@ export interface IProductApi{
                         const input = fails.map((i)=> {return{ payload:JSON.stringify(payloadOmitImgs) as any,  error: i.details}}); 
                           await this.LogRepository.insertBatchLog(input)
                 }
-        }
-
-        await this.productRepository.updateTimestamps(dataSync)
             }
 
+         }
     }
+
+
+    
  }

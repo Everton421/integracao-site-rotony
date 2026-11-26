@@ -7,9 +7,14 @@ import mysql from 'mysql2/promise';
         const username = process.env.USER!;
         const dbpassword = process.env.PASSWORD!;
 
-        export const db_publico = process.env.DB_PUBLICO;
-        export const db_vendas = process.env.DB_VENDAS;
-        export const db_estoque = process.env.DB_ESTOQUE;
+            if(!process.env.DB_PUBLICO) throw new Error("variable process.env.DB_PUBLICO must by configured.")
+            if(!process.env.DB_VENDAS) throw new Error("variable process.env.DB_VENDAS must by configured.")
+            if(!process.env.DB_ESTOQUE) throw new Error("variable process.env.DB_ESTOQUE must by configured.")
+            if(!process.env.DB_FINANCEIRO) throw new Error("variable process.env.DB_FINANCEIRO must by configured.")
+
+        export const db_publico =    process.env.DB_PUBLICO;
+        export const db_vendas =     process.env.DB_VENDAS;
+        export const db_estoque =    process.env.DB_ESTOQUE;
         export const db_financeiro = process.env.DB_FINANCEIRO;
 
         export const database_api =process.env.DB_API!

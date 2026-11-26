@@ -12,6 +12,7 @@
     "test:sync-product":"node --env-file .env  --experimental-strip-types src/modules/products/__test__/sync-product.test.ts",
 
      "test:get-access-token": "node --env-file .env.test  --experimental-strip-types src/modules/auth/domain/application/__test__/get-acess-token.test.ts",
+     "test:get-access-token:unit": "node --experimental-strip-types src/modules/auth/domain/application/__test__/get-acess-token.unit.test.ts",
      "test:entity": "node --env-file .env.test  --experimental-strip-types src/modules/auth/domain/application/__test__/auth.test.ts",
      "test:authRepository": "node --env-file .env.test  --experimental-strip-types src/modules/auth/domain/application/__test__/auth-repository.test.ts"
     },
