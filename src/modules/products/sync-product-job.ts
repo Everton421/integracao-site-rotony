@@ -1,7 +1,6 @@
 import cron from 'node-cron';
-import { SyncProductService } from './sync-product-service.ts';
 import { SyncProductFactory } from './sync-product-factory.ts';
-import { IProductRepository } from './repositories/IProduct-repository.ts';
+import { type IProductRepository } from './repositories/IProduct-repository.ts';
 import { DateService } from '../../shared/utils/date-service.ts';
 
 export class ProductJob {
