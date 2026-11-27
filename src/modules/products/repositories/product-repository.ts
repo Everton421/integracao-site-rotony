@@ -106,6 +106,7 @@ export class ProductRepository implements IProductRepository{
         const codPricesTable =  pricesTable ? pricesTable : 1;
             const sql = `SELECT
                     P.CODIGO,
+                    P.ATIVO,
                     GREATEST(COALESCE(EST.ESTOQUE_TOTAL, 0) - COALESCE(RES.RESERVADO, 0), 0) AS ESTOQUE,
                         pg.NOME as GRUPO,
                         sg.descricao as SUBGRUPO,
@@ -152,7 +153,7 @@ export class ProductRepository implements IProductRepository{
                     WHERE CO.SITUACAO IN ('AI','AP','FP') 
                     GROUP BY PO.PRODUTO
                 ) RES ON RES.PRODUTO = P.CODIGO
-                WHERE P.ATIVO = 'S' AND p.NO_SITE= 'S' AND
+                WHERE  p.NO_SITE= 'S' AND
                     p.MARCA  = 1 AND
                   p.DATA_RECAD >= it.ultimo_envio_produto
                   OR EST.DATA_RECAD >= it.ultimo_envio_produto
@@ -168,6 +169,7 @@ async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduc
 
      const sql = `SELECT
                     P.CODIGO,
+                    P.ATIVO,
                     GREATEST(COALESCE(EST.ESTOQUE_TOTAL, 0) - COALESCE(RES.RESERVADO, 0), 0) AS ESTOQUE,
                         pg.NOME as GRUPO,
                         sg.descricao as SUBGRUPO,
@@ -214,7 +216,7 @@ async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduc
                     WHERE CO.SITUACAO IN ('AI','AP','FP') 
                     GROUP BY PO.PRODUTO
                 ) RES ON RES.PRODUTO = P.CODIGO
-                WHERE P.ATIVO = 'S' AND p.NO_SITE= 'S' AND
+                WHERE  p.NO_SITE= 'S' AND
                     p.MARCA  = 1 AND
                      p.CODIGO = ? 
                   

@@ -33,6 +33,7 @@ export interface IProductApi{
             price: number,
             inStock: boolean,
             images: string[],
+            active:boolean
 }
 /**Na documentação diz que a mesma resposta para o endpoint PUT e POST */
 export interface IReponseCreatedProduct {
@@ -114,6 +115,9 @@ export interface IReponseCreatedProduct {
     }
 
     private productDTO(product: resultQueryProduct, categories: string[], imagesToSend: string[]):IProductApi {
+
+                const active = product.ATIVO == 'S' ? true : false;
+
                 let payload:IProductApi = {
                               category:  categories,
                                 description: product.APLICACAO_SITE || product.APLICACAO,
@@ -122,8 +126,9 @@ export interface IReponseCreatedProduct {
                                 inStock: product.ESTOQUE > 0,
                                 price:  Number(product.PRECO),
                                 images:imagesToSend,
-                                sku: String(product.CODIGO)
-                }
+                                sku: String(product.CODIGO),
+                                active
+                        }
                 if(  product.MARCA ){
                     payload.brand = product.MARCA; 
                 }

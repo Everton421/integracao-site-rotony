@@ -12,19 +12,21 @@ import { type ITimestamps } from "./product-repository.ts"
     }
 
     export type resultQueryProduct = {
-    CODIGO:number,
-    ESTOQUE:number
-    PRECO:number,
-     GRUPO: string,
-     SUBGRUPO: string,
-     MARCA: string | null,
-     APLICACAO: string,
-     DESCRICAO:string,
-     TITULO_SITE:string | null
-     APLICACAO_SITE:string | null
-     DATA_RECAD: string 
-     ULTIMO_ENVIO_PRODUTO: string
-}
+
+        CODIGO:number,
+        ESTOQUE:number
+        PRECO:number,
+        GRUPO: string,
+        SUBGRUPO: string,
+        MARCA: string | null,
+        APLICACAO: string,
+        DESCRICAO:string,
+        TITULO_SITE:string | null
+        APLICACAO_SITE:string | null
+        DATA_RECAD: string 
+        ULTIMO_ENVIO_PRODUTO: string
+        ATIVO:"S" | "N"
+    }
     
 
     export interface IProductRepository { 
