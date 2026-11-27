@@ -47,7 +47,7 @@ const PORT_API = Number(process.env.PORT_API ?? 8000);
 
     const expressao = process.env.ENVIO_PRODUTOS;
     if(expressao){
-        job.jobBatchProducts(expressao)
+       await job.jobBatchProducts(expressao)
     }
  
 app.listen(PORT_API, () => {

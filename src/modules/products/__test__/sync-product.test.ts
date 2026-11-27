@@ -8,6 +8,6 @@ test("sync Product ", async ()=>{
  
                     const syncProduct = await SyncProductFactory.createService();
 
-//                    await syncProduct.syncProductByCode();
+                    //await syncProduct.syncProductByCode(5);
 
 })

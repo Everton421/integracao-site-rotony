@@ -14,12 +14,12 @@ export class ProductJob {
     async jobBatchProducts(configCron: string) {
                 const dateService = new DateService();
         
-        const dataSync = dateService.obterDataHoraAtual(); 
 
         let inExec = false
         console.log('[V] Tarefa de envio de Produtos agendada com sucesso.')
 
         cron.schedule(configCron, async () => {
+        const dataSync = dateService.obterDataHoraAtual(); 
 
         const service = await SyncProductFactory.createService();
 
@@ -37,9 +37,9 @@ export class ProductJob {
             } catch (e) {
                 console.error('Erro no Job de Produtos:', e)
             } finally {
+                await this.productRepository.updateTimestamps(dataSync)
                 inExec = false
                 console.log('[V] Fim da tarefa de envio de Produtos.')
-                await this.productRepository.updateTimestamps(dataSync)
 
             }
         })
