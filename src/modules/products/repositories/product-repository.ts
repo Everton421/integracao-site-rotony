@@ -163,6 +163,13 @@ export class ProductRepository implements IProductRepository{
                 return result as resultQueryProduct[];
     }
 
+  async  getCodeProductNotSend(): Promise<number[]> {
+            const sql = `SELECT CODIGO from ${this.databasePublico}.cad_prod where MARCA <> 1  AND NO_SITE='S' ;`;
+                const [resultQuery] = await this.connection.query(sql) ;
+                    const data = resultQuery as {CODIGO:number}[];
+                   return  data.map((i)=>i.CODIGO) as  number[];
+    }
+
 
 async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduct[]> {
         const codPricesTable =  pricesTable ? pricesTable : 1;
@@ -174,7 +181,6 @@ async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduc
                         pg.NOME as GRUPO,
                         sg.descricao as SUBGRUPO,
                         ma.descricao as MARCA,
-                          
                        CAST(p.APLICACAO AS CHAR(10000) CHARACTER SET latin1) AS APLICACAO,
                         p.DESCRICAO,
                         p.TITULO_SITE,

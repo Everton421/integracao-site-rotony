@@ -36,4 +36,5 @@ import { type ITimestamps } from "./product-repository.ts"
         findPhotosProductbyParams( query: { product?:number, photoId?:number,sequency?:number }):Promise<typePhotoProductErp[]>
         findPhotosProductbyIds( ids: number[] ):Promise<typePhotoProductErp[]>
         updateTimestamps(now?:string):Promise<number>
+        getCodeProductNotSend():Promise<number[]>
     }
