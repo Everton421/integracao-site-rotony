@@ -154,10 +154,10 @@ export class ProductRepository implements IProductRepository{
                     GROUP BY PO.PRODUTO
                 ) RES ON RES.PRODUTO = P.CODIGO
                 WHERE  p.NO_SITE= 'S' AND
-                    p.MARCA  = 1 AND
+                    p.MARCA  = 1 AND ( 
                   p.DATA_RECAD >= it.ultimo_envio_produto
                   OR EST.DATA_RECAD >= it.ultimo_envio_produto
-                  OR pp.DATA_RECAD >= it.ultimo_envio_produto
+                  OR pp.DATA_RECAD >= it.ultimo_envio_produto )
                 group by p.CODIGO` 
                 const [result] = await this.connection.query(sql);
                 return result as resultQueryProduct[];

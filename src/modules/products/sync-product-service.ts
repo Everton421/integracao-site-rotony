@@ -116,7 +116,7 @@ export interface IReponseCreatedProduct {
 
     private productDTO(product: resultQueryProduct, categories: string[], imagesToSend: string[]):IProductApi {
 
-                const active = product.ATIVO == 'S' ? true : false;
+                const active = product.ATIVO == 'S' || product.MARCA == 'ROTONY' ? true : false;
 
                 let payload:IProductApi = {
                               category:  categories,
@@ -161,7 +161,7 @@ export interface IReponseCreatedProduct {
                         dataProduct.map( async ( product)=>{
                             const categories:string[] = [];
                             if(product.GRUPO) categories.push(product.GRUPO);
-                            if(product.SUBGRUPO) categories.push(product.SUBGRUPO);
+                           // if(product.SUBGRUPO) categories.push(product.SUBGRUPO);
 
                             const productPhotos =  photosByProduct.get(product.CODIGO)  || [];
 
