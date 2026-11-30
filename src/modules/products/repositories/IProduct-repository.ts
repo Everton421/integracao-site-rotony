@@ -28,7 +28,11 @@ import { type ITimestamps } from "./product-repository.ts"
         ATIVO:"S" | "N"
     }
     
-
+    export type ProductNotSinced ={
+        CODIGO:number,
+        ATIVO:"S" | "N"
+        MARCA: number ,
+    } 
     export interface IProductRepository { 
          getProduct( codigo:number, pricesTable?:number ):Promise<resultQueryProduct[]>
         getProductUpdatedAt( pricesTable?:number ):Promise<resultQueryProduct[]>
@@ -36,5 +40,6 @@ import { type ITimestamps } from "./product-repository.ts"
         findPhotosProductbyParams( query: { product?:number, photoId?:number,sequency?:number }):Promise<typePhotoProductErp[]>
         findPhotosProductbyIds( ids: number[] ):Promise<typePhotoProductErp[]>
         updateTimestamps(now?:string):Promise<number>
+        getProductNotSend():Promise<ProductNotSinced[]>
         getCodeProductNotSend():Promise<number[]>
     }

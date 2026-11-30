@@ -1,4 +1,4 @@
-import {type IProductRepository, type resultQueryProduct, type typePhotoProductErp } from "./IProduct-repository.ts";
+import { type ProductNotSinced, type IProductRepository, type resultQueryProduct, type typePhotoProductErp } from "./IProduct-repository.ts";
 import mysql, { type ResultSetHeader } from 'mysql2/promise';
  
   export interface ITimestamps {
@@ -153,7 +153,7 @@ export class ProductRepository implements IProductRepository{
                     WHERE CO.SITUACAO IN ('AI','AP','FP') 
                     GROUP BY PO.PRODUTO
                 ) RES ON RES.PRODUTO = P.CODIGO
-                WHERE  p.NO_SITE= 'S' AND
+                WHERE   
                     p.MARCA  = 1 AND ( 
                   p.DATA_RECAD >= it.ultimo_envio_produto
                   OR EST.DATA_RECAD >= it.ultimo_envio_produto
@@ -163,13 +163,20 @@ export class ProductRepository implements IProductRepository{
                 return result as resultQueryProduct[];
     }
 
-  async  getCodeProductNotSend(): Promise<number[]> {
-            const sql = `SELECT CODIGO from ${this.databasePublico}.cad_prod where MARCA <> 1  AND NO_SITE='S' ;`;
-                const [resultQuery] = await this.connection.query(sql) ;
-                    const data = resultQuery as {CODIGO:number}[];
-                   return  data.map((i)=>i.CODIGO) as  number[];
-    }
+   async  getCodeProductNotSend(): Promise<number[]> {
+             const sql = `SELECT CODIGO from ${this.databasePublico}.cad_prod   ;`;
+                 const [resultQuery] = await this.connection.query(sql) ;
+                     const data = resultQuery as {CODIGO:number}[];
+                    return  data.map((i)=>i.CODIGO) as  number[];
+     }
 
+async getProductNotSend(): Promise<ProductNotSinced[]> {
+    
+            const sql = `SELECT  ATIVO, CODIGO, MARCA from ${this.databasePublico}.cad_prod   ;`;
+                const [resultQuery] = await this.connection.query(sql) ;
+                const data = resultQuery  as ProductNotSinced[];
+         return  data
+}
 
 async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduct[]> {
         const codPricesTable =  pricesTable ? pricesTable : 1;
@@ -222,7 +229,7 @@ async getProduct(codigo: number, pricesTable?:number): Promise<resultQueryProduc
                     WHERE CO.SITUACAO IN ('AI','AP','FP') 
                     GROUP BY PO.PRODUTO
                 ) RES ON RES.PRODUTO = P.CODIGO
-                WHERE  p.NO_SITE= 'S' AND
+                WHERE   
                     p.MARCA  = 1 AND
                      p.CODIGO = ? 
                   

@@ -11,6 +11,7 @@
     
     "test:sync-product":"node --env-file .env  --experimental-strip-types src/modules/products/__test__/sync-product.test.ts",
     "test:request-product":"node --env-file .env  --experimental-strip-types src/modules/products/__test__/request.test.ts",
+    "script:delete":"node --env-file .env  --experimental-strip-types src/script.ts",
 
      "test:get-access-token": "node --env-file .env.test  --experimental-strip-types src/modules/auth/domain/application/__test__/get-acess-token.test.ts",
      "test:get-access-token:unit": "node --experimental-strip-types src/modules/auth/domain/application/__test__/get-acess-token.unit.test.ts",

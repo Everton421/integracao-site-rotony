@@ -33,17 +33,20 @@ import { type IReponseCreatedProduct } from "./sync-product-service.ts";
 
             /** Função para obter o produtos que nao era pra ser enviado e exclui se caso existir no site. */
             async deleteProductsNotSinced(){
-                const dataVerifyProduct = await this.productRepository.getCodeProductNotSend();
-                const totalLength = dataVerifyProduct.length;
+                const dataVerifyProduct = await this.productRepository.getProductNotSend();
+                const totalLength = dataVerifyProduct.length;   
                 
                 console.log(`[V] Encontrado ${totalLength} itens para verificar!`);
                     let processados=1;
-                for(const CODIGO of  dataVerifyProduct){
-                    console.log(`[!] Verificado ${processados} de ${totalLength}...`)
-                    const response = await this.deleteByCode(CODIGO);
+                for(const product of  dataVerifyProduct){
+                     if(product.ATIVO == 'N' || product.MARCA != 1  ){
+                        console.log(`[!] Verificado ${processados} de ${totalLength}...`)
+                            const response = await this.deleteByCode(product.CODIGO);
                         if(response && response.sucess){    
                             console.log(response);
                         }
+                     }
+
                         processados++;
                     }
 
